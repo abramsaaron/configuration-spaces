@@ -154,13 +154,17 @@ class Configuration {
     let robotApossibilites = this.robotA.getAllPossibleEdges();
     let robotBpossibilites = this.robotB.getAllPossibleEdges();
 
+    let ordered = this.graphLayout.source.ordered;
+    let colorA = ordered ? parameters.colorRobotA : parameters.colorUnorderedEdge;
+    let colorB = ordered ? parameters.colorRobotB : parameters.colorUnorderedEdge;
+
     // Show hyperplane.
     if (parameters.showHyperplanes) {
       for (let possibleEdge of robotApossibilites) {
         let c = this.getHyperplaneLine(robotBfrom, robotBto, amountB, possibleEdge, false);
         let a = c[0];
         let b = c[1];
-        this.graphLayout.graphics.stroke(parameters.colorRobotA);
+        this.graphLayout.graphics.stroke(colorA);
         this.graphLayout.graphics.strokeWeight(8.0);
         this.graphLayout.graphics.line(a.x, a.y, a.z, b.x, b.y, b.z);
       }
@@ -168,7 +172,7 @@ class Configuration {
         let c = this.getHyperplaneLine(robotAfrom, robotAto, amountA, possibleEdge, true);
         let a = c[0];
         let b = c[1];
-        this.graphLayout.graphics.stroke(parameters.colorRobotB);
+        this.graphLayout.graphics.stroke(colorB);
         this.graphLayout.graphics.strokeWeight(8.0);
         this.graphLayout.graphics.line(a.x, a.y, a.z, b.x, b.y, b.z);
       }
@@ -180,11 +184,11 @@ class Configuration {
         if (crosshairs.length === 4) {
           let a = crosshairs[0];
           let b = crosshairs[1];
-          this.graphLayout.graphics.stroke(parameters.colorRobotB);
+          this.graphLayout.graphics.stroke(colorB);
           this.graphLayout.graphics.line(a.x, a.y, a.z, b.x, b.y, b.z);
           let c = crosshairs[2];
           let d = crosshairs[3];
-          this.graphLayout.graphics.stroke(parameters.colorRobotA);
+          this.graphLayout.graphics.stroke(colorA);
           this.graphLayout.graphics.line(c.x, c.y, c.z, d.x, d.y, d.z);
         }
       }

@@ -14,14 +14,16 @@ class Edge {
 
     // Figure out the edge type.
     // TODO: ARE THESE THE RIGHT NAMES?
-    if (Array.isArray(this.nodeFrom.label) && Array.isArray(this.nodeTo.label)) {
+    if (graphLayout.source.type === "configuration_space" && !graphLayout.source.ordered) {
+      // Unordered: labels are sorted, so which slot changes says nothing about which robot moves.
+      this.edgeType = "unorderedEdge";
+    } else if (Array.isArray(this.nodeFrom.label) && Array.isArray(this.nodeTo.label)) {
       if (this.nodeFrom.label[0] === this.nodeTo.label[0]) {
         this.edgeType = "robotBedge";
       } else if (this.nodeFrom.label[1] === this.nodeTo.label[1]) {
         this.edgeType = "robotAedge";
       } else {
-        console.log();
-        ("ERRRORR");
+        console.log("Edge: cannot determine edge type", this.label);
       }
     } else {
       this.edgeType = "graphEdge";
@@ -39,6 +41,8 @@ class Edge {
       this.granularity = parameters.granularityFirstCoordinate;
     } else if (this.edgeType === "robotAedge") {
       this.granularity = parameters.granularitySecondCoordinate;
+    } else if (this.edgeType === "unorderedEdge") {
+      this.granularity = parameters.granularityFirstCoordinate;
     }
 
     // this.innerNodes[0] = this.nodeFrom.innerNode;
@@ -55,7 +59,7 @@ class Edge {
       if (this.edgeType === "robotBedge") {
         nodeFrom.neighborsB.push(nodeTo);
         nodeTo.neighborsB.push(nodeFrom);
-      } else if (this.edgeType === "robotAedge") {
+      } else if (this.edgeType === "robotAedge" || this.edgeType === "unorderedEdge") {
         nodeFrom.neighborsA.push(nodeTo);
         nodeTo.neighborsA.push(nodeFrom);
       }
@@ -91,6 +95,8 @@ class Edge {
         g.stroke(parameters.colorRobotB);
       } else if (this.edgeType === "robotAedge") {
         g.stroke(parameters.colorRobotA);
+      } else if (this.edgeType === "unorderedEdge") {
+        g.stroke(parameters.colorUnorderedEdge);
       } else if (this.edgeType === "graphEdge") {
         g.stroke(parameters.colorGraphEdge);
       }

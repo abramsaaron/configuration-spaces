@@ -120,6 +120,7 @@ function initParameters() {
   parameters.fontSize = 30;
   parameters.colorRobotA = "#bb0000"; // [220, 0, 0];
   parameters.colorRobotB = "#444444"; // 60, 60, 60];
+  parameters.colorUnorderedEdge = "#8833cc";
   parameters.colorConfig = "#4499ee"; // [31, 108, 179];
   parameters.colorNode = "#999999"; // [180, 180, 180];
   parameters.colorGraphEdge = "#4499ee"; // [31, 108, 179];

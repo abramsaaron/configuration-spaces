@@ -112,19 +112,20 @@ class Square {
     // Show the grid.
     if (parameters.gridOn) {
       this.graphics.strokeWeight(parameters.edgeWidthGrid);
+      let ordered = this.graphLayout.source.ordered;
 
       // Draw the grid lines for robot A.
       for (let n = 1; n < this.edgeAfrom.innerNodes.length; n++) {
         let a = this.edgeAfrom.innerNodes[n].position;
         let b = this.edgeAto.innerNodes[n].position;
-        this.graphics.stroke(parameters.colorRobotA);
+        this.graphics.stroke(ordered ? parameters.colorRobotA : parameters.colorUnorderedEdge);
         this.graphics.line(a.x, a.y, a.z, b.x, b.y, b.z);
       }
       // Draw the grid lines for robot B.
       for (let n = 1; n < this.edgeBfrom.innerNodes.length; n++) {
         let a = this.edgeBfrom.innerNodes[n].position;
         let b = this.edgeBto.innerNodes[n].position;
-        this.graphics.stroke(parameters.colorRobotB);
+        this.graphics.stroke(ordered ? parameters.colorRobotB : parameters.colorUnorderedEdge);
         this.graphics.line(a.x, a.y, a.z, b.x, b.y, b.z);
       }
     }

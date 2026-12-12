@@ -106,6 +106,7 @@ function initGUI() {
   colorsGUI.addColor(parameters, "colorNode").name("Nodes");
   colorsGUI.addColor(parameters, "colorRobotA").name("First robot/edges");
   colorsGUI.addColor(parameters, "colorRobotB").name("Second robot/edges");
+  colorsGUI.addColor(parameters, "colorUnorderedEdge").name("Unordered edges");
   colorsGUI.addColor(parameters, "colorConfig").name("Configuration");
   colorsGUI.addColor(parameters, "colorGraphEdge").name("Graph edges");
   colorsGUI.addColor(parameters, "activeDotColor").name("Selected node");

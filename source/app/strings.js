@@ -224,6 +224,7 @@ function readFromString(strings) {
   parameters.labelZ = globalParameters["labelZ"];
   parameters.colorRobotA = globalParameters["colorRobotA"];
   parameters.colorRobotB = globalParameters["colorRobotB"];
+  if (globalParameters["colorUnorderedEdge"] !== undefined) parameters.colorUnorderedEdge = globalParameters["colorUnorderedEdge"];
   parameters.colorConfig = globalParameters["colorConfig"];
   parameters.colorNode = globalParameters["colorNode"];
   parameters.colorGraphEdge = globalParameters["colorGraphEdge"];
@@ -434,6 +435,7 @@ function updateInfoString() {
   globalParameters["labelZ"] = parameters.labelZ;
   globalParameters["colorRobotA"] = parameters.colorRobotA;
   globalParameters["colorRobotB"] = parameters.colorRobotB;
+  globalParameters["colorUnorderedEdge"] = parameters.colorUnorderedEdge;
   globalParameters["colorConfig"] = parameters.colorConfig;
   globalParameters["colorNode"] = parameters.colorNode;
   globalParameters["colorGraphEdge"] = parameters.colorGraphEdge;
